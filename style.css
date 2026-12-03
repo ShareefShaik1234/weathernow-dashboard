@@ -498,3 +498,209 @@ main {
     font-size: 3rem;
   }
 }
+/* Week 4 Additions: Saved Cities, Save Button, Hourly Bar Chart & 375px Accessibility */
+:focus-visible {
+  outline: 2px solid #ffffff;
+  outline-offset: 3px;
+}
+
+.saved-cities-bar {
+  display: none;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+}
+
+.saved-cities-bar.has-items {
+  display: flex;
+}
+
+.saved-label {
+  font-size: 0.85rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--text-muted);
+}
+
+.saved-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.city-chip {
+  display: inline-flex;
+  align-items: center;
+  background: rgba(255, 255, 255, 0.15);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.25);
+  border-radius: var(--radius-pill);
+  overflow: hidden;
+  transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.city-chip:hover {
+  background: rgba(255, 255, 255, 0.25);
+  transform: translateY(-1px);
+}
+
+.chip-load-btn {
+  padding: 0.4rem 0.75rem 0.4rem 0.9rem;
+  font-family: inherit;
+  font-size: 0.85rem;
+  font-weight: 600;
+  color: #ffffff;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+}
+
+.chip-remove-btn {
+  padding: 0.4rem 0.65rem 0.4rem 0.35rem;
+  font-family: inherit;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.75);
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  transition: color 0.15s ease;
+}
+
+.chip-remove-btn:hover {
+  color: #fca5a5;
+}
+
+.city-title-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
+.save-city-btn {
+  padding: 0.38rem 0.85rem;
+  font-family: inherit;
+  font-size: 0.82rem;
+  font-weight: 700;
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  border-radius: var(--radius-pill);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.save-city-btn:hover:not(:disabled) {
+  background: #ffffff;
+  color: #0f172a;
+}
+
+.save-city-btn.saved {
+  background: rgba(56, 189, 248, 0.28);
+  border-color: #7dd3fc;
+  color: #e0f2fe;
+}
+
+/* Stretch Goal: Hourly Temperature CSS Bar Chart */
+.hourly-section {
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+.hourly-chart {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 0.65rem;
+  background: var(--glass-bg);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid var(--glass-border);
+  border-radius: var(--radius-lg);
+  padding: 1.5rem 1.25rem 1.15rem;
+  box-shadow: var(--card-shadow);
+  overflow-x: auto;
+}
+
+.hour-col {
+  flex: 1 0 54px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+}
+
+.hour-temp {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #ffffff;
+}
+
+.hour-bar-track {
+  width: 18px;
+  height: 90px;
+  background: rgba(255, 255, 255, 0.1);
+  border-radius: var(--radius-pill);
+  display: flex;
+  align-items: flex-end;
+  overflow: hidden;
+}
+
+.hour-bar-fill {
+  width: 100%;
+  background: linear-gradient(180deg, #7dd3fc 0%, #38bdf8 100%);
+  border-radius: var(--radius-pill);
+  transition: height 0.4s ease;
+}
+
+.hour-time {
+  font-size: 0.78rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+/* 375px Small Phone Responsive Polish */
+@media (max-width: 420px) {
+  body {
+    padding: 1.15rem 0.85rem;
+  }
+
+  .search-form {
+    flex-wrap: wrap;
+  }
+
+  .search-input {
+    width: 100%;
+    flex: 1 1 100%;
+  }
+
+  .search-btn {
+    flex: 1;
+  }
+
+  .current-weather-card {
+    padding: 1.25rem;
+  }
+
+  .current-city {
+    font-size: 1.4rem;
+  }
+
+  .current-temp {
+    font-size: 2.75rem;
+  }
+
+  .current-emoji {
+    font-size: 2.5rem;
+  }
+
+  .unit-toggle-btn {
+    width: 100%;
+    margin-left: 0;
+    text-align: center;
+  }
+}
