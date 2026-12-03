@@ -37,17 +37,34 @@
       </form>
     </header>
 
+    <!-- Saved Favourite Cities Chips Bar -->
+    <section class="saved-cities-bar" id="saved-cities-section" aria-label="Saved Cities">
+      <span class="saved-label">Saved:</span>
+      <div class="saved-chips" id="saved-chips"></div>
+    </section>
+
     <!-- Loading, Error & Validation Banner -->
     <p id="status-message" class="status-message" role="alert" aria-live="polite"></p>
 
     <main>
-      <!-- Large Current Weather Card (Populated by Live API) -->
+      <!-- Large Current Weather Card -->
       <section class="current-weather-card" aria-label="Current Weather">
         <div class="current-main">
           <div class="city-info">
-            <h2 class="current-city" id="current-city">Loading...</h2>
+            <div class="city-title-row">
+              <h2 class="current-city" id="current-city">Loading...</h2>
+              <button
+                type="button"
+                id="save-city-btn"
+                class="save-city-btn"
+                aria-label="Save current city to favourites"
+              >
+                ☆ Save City
+              </button>
+            </div>
             <p class="current-condition" id="current-condition">--</p>
           </div>
+
           <div class="temp-display">
             <span class="current-emoji" id="current-emoji" aria-hidden="true">⛅</span>
             <span class="current-temp" id="current-temp">--°C</span>
@@ -74,7 +91,13 @@
         </div>
       </section>
 
-      <!-- 7-Day Forecast Section (Cards Created by JS) -->
+      <!-- Stretch Goal: Today's Hourly Temperature Bar Chart -->
+      <section class="hourly-section" aria-label="Today's Hourly Temperature">
+        <h3 class="section-title">Today's Hourly Temperature</h3>
+        <div class="hourly-chart" id="hourly-chart"></div>
+      </section>
+
+      <!-- 7-Day Forecast Section -->
       <section class="forecast-section" aria-label="7-Day Forecast">
         <h3 class="section-title">7-Day Forecast</h3>
         <div class="forecast-row" id="forecast-row"></div>
